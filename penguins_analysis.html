@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <!--
+        author: Daniil Babitskii-->
+        <title>Palmer Penguins Analysis (Python, Power BI) | Daniil Babitskii Portfolio</title>
+
+        <!--Meta Data: -->
+        <meta charset="UTF-8" />
+        <meta name="keywords" content="daniil, babitskii, data, analyst, analysis, python, pandas, power, bi, dashboard, visualization, statistics">
+
+        <!--CSS: -->
+        <link rel="stylesheet" href="layout.css">
+        <link rel="stylesheet" href="style.css">
+        <!--Fonts: -->
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Playwrite+MX:wght@100..400&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <div class="main">
+            <header>
+                <div class="logo">
+                    <img src="Photo.jpg" alt="logo" width="6%">
+                    <h1>Daniil Babitskii</h1>
+                        <ul>                                                                                 <!-- list-->
+                            <li><a href="mailto:daniilbabitskiy@gmail.com">&#x2709; daniilbabitskiy@gmail.com</a></li>      <!--character references-->
+                            <li><a href="tel:+19807660695">&#x2706;+1 (980) 766-0695</a></li>                  <!--character references-->
+                            <li><a href="https://www.linkedin.com/in/babitskiydaniil/">LinkedIn link: https://www.linkedin.com/in/babitskiydaniil/</a></li>
+                        </ul>
+
+                </div>
+            </header>
+            <div class="navigation-bar">                                               <!--Navigation bar-->                                                      <!-- list-->
+                  <li><a href="Daniil_Babitskii_Resume.docx"><h2>Resume</h2></a></li>   <!--character references-->
+                  <li><a href="index.html"><h2>Home Page</h2></a></li>    <!--character references-->
+            </div>
+            <div class="information">
+                <p><strong>Project goal:</strong> Answer five questions from a team of zoologists about a penguin population using Python, and present the answers in a one-page Power BI dashboard that non-technical readers can understand at a glance.<br><br>
+                <strong>Context:</strong> Project 1 for a Central Piedmont Community College course (CSC-124), September 2024.<br><br>
+                <strong>Data:</strong> The "penguins" dataset built into the seaborn library, based on the <a href="https://github.com/allisonhorst/palmerpenguins" target="_blank">Palmer Penguins</a> data: 344 records of three species (Adelie, Chinstrap, Gentoo) from three islands (Biscoe, Dream, Torgersen), with bill length and depth, flipper length, body mass, and sex.<br><br>
+                <strong>Tools:</strong> Python, pandas, NumPy, seaborn, Jupyter Notebook, Power BI Desktop.<br><br>
+                <strong>Steps:</strong><br>
+                1. Counted the penguins by island.<br>
+                2. Counted the penguins by species and sex. Records with missing sex were labeled "Unknown" instead of being dropped, so the missing data stays visible in the results.<br>
+                3. Calculated the mean body mass without describe(), then compared it with describe(). Missing mass values were left out of the calculation instead of being replaced with 0, which would have distorted the mean.<br>
+                4. Calculated the minimum, median, mean, and maximum body mass by species and sorted the result by minimum mass.<br>
+                5. Exported the results to CSV files and built a Power BI dashboard with a pie chart, column charts, tables, and a plain-language answer to each question.<br><br>
+                <strong>Results:</strong><br>
+                1. Biscoe has the most penguins: 168 (48.84%), followed by Dream with 124 (36.05%) and Torgersen with 52 (15.12%).<br>
+                2. Adelie: 73 female, 73 male, 6 unknown. Gentoo: 58 female, 61 male, 5 unknown. Chinstrap: 34 female, 34 male.<br>
+                3. Body mass is recorded for 342 of 344 penguins. The mean is 4,201.75 g, with a range from 2,700 g to 6,300 g and a standard deviation of 801.95 g.<br>
+                4. Gentoo penguins are clearly the heaviest (mean 5,076 g, median 5,000 g). Adelie (mean 3,701 g) and Chinstrap (mean 3,733 g) are similar in weight, and the lightest individual is a Chinstrap at 2,700 g.<br><br>
+                <img src="Proj1_Babitskii_dashboard.png" alt="Power BI dashboard for the penguins project" width="100%"><br><br>
+                <strong>Possible further improvements:</strong><br>
+                1. Test whether the differences in body mass between species are statistically significant (for example, with ANOVA).<br>
+                2. Add interactive filters (slicers) by island and sex, and connect Power BI to the data directly instead of through exported CSV files.<br><br>
+                <strong>Conclusion:</strong><br>
+                This project shows the full path from raw data to a decision-ready report: cleaning and handling missing values, aggregating and summarizing data in Python, and presenting the findings in a dashboard with clear explanations for a non-technical audience.<br>
+                </p>
+                <ul>
+                    <li><a href="Proj1_Babitskii.ipynb" target="_blank">Project File (Jupyter Notebook)</a></li>
+                    <li><a href="Proj1_Babitskii.pdf" target="_blank">Dashboard (PDF)</a></li>
+                    <li><a href="Proj1_Babitskii.pbix" target="_blank">Dashboard (Power BI file)</a></li>
+                </ul>
+            </div>
+        </div>
+    </body>
+</html>
