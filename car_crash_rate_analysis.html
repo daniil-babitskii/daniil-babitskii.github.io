@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <!--
+        author: Daniil Babitskii-->
+        <title>Car Crash Rate Analysis (Python) | Daniil Babitskii Portfolio</title>
+
+        <!--Meta Data: -->
+        <meta charset="UTF-8" />
+        <meta name="keywords" content="daniil, babitskii, data, analyst, analysis, python, pandas, scikit-learn, statsmodels, regression, statistics, visualization">
+
+        <!--CSS: -->
+        <link rel="stylesheet" href="layout.css">
+        <link rel="stylesheet" href="style.css">
+        <!--Fonts: -->
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Playwrite+MX:wght@100..400&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <div class="main">
+            <header>
+                <div class="logo">
+                    <img src="Photo.jpg" alt="logo" width="6%">
+                    <h1>Daniil Babitskii</h1>
+                        <ul>                                                                                 <!-- list-->
+                            <li><a href="mailto:daniilbabitskiy@gmail.com">&#x2709; daniilbabitskiy@gmail.com</a></li>      <!--character references-->
+                            <li><a href="tel:+19807660695">&#x2706;+1 (980) 766-0695</a></li>                  <!--character references-->
+                            <li><a href="https://www.linkedin.com/in/babitskiydaniil/">LinkedIn link: https://www.linkedin.com/in/babitskiydaniil/</a></li>
+                        </ul>
+
+                </div>
+            </header>
+            <div class="navigation-bar">                                               <!--Navigation bar-->                                                      <!-- list-->
+                  <li><a href="Daniil_Babitskii_Resume.docx"><h2>Resume</h2></a></li>   <!--character references-->
+                  <li><a href="index.html"><h2>Home Page</h2></a></li>    <!--character references-->
+            </div>
+            <div class="information">
+                <p><strong>Project goal:</strong> Build a multiple linear regression model in Python that explains the rate of drivers involved in fatal collisions across U.S. states, and identify which factors are statistically significant.<br><br>
+                <strong>Context:</strong> Final project for a Central Piedmont Community College course (CSC-124), December 2024.<br><br>
+                <strong>Data:</strong> The "car_crashes" dataset built into the seaborn library: 51 rows (50 U.S. states plus D.C.). It comes from the FiveThirtyEight <a href="https://github.com/fivethirtyeight/data/tree/master/bad-drivers" target="_blank">"Bad Drivers"</a> dataset, which is based on data from the National Highway Traffic Safety Administration and the National Association of Insurance Commissioners. The target variable is the number of drivers involved in fatal collisions per billion miles; the predictors include speeding, alcohol impairment, distraction, previous accidents, insurance premiums, and insurance losses.<br><br>
+                <strong>Tools:</strong> Python, pandas, NumPy, seaborn, Matplotlib, scikit-learn, statsmodels, Jupyter Notebook.<br><br>
+                <strong>Steps:</strong><br>
+                1. Checked the data for missing values (none) and for outliers with the IQR method. Outliers appeared only in alcohol (MT, ND, SC) and not_distracted (MS); both columns were later removed because of multicollinearity, so they do not affect the final model.<br>
+                2. Explored relationships between variables with a pair plot and a correlation heatmap.<br>
+                3. Found strong correlations (above 0.7) between alcohol, not_distracted, and no_previous, which indicates multicollinearity, so I kept only no_previous, the predictor most strongly correlated with the target.<br>
+                4. Built a linear regression model on standardized predictors and tested each predictor's significance with p-values at a 95% confidence level.<br>
+                5. Removed the insignificant predictors (insurance premiums, p = 0.16, and insurance losses, p = 0.80) and rebuilt the model.<br>
+                6. Checked the model with a residuals vs. predicted values plot and presented the findings in a slide deck.<br><br>
+                <strong>Results:</strong><br>
+                The final model uses two significant predictors, speeding and drivers with no previous accidents, and explains 92% of the variation in the fatal collision rate (R&sup2; = 0.92). The residuals show no clear pattern, which gives little reason to doubt the model's inferences.<br><br>
+                <strong>Possible further improvements:</strong><br>
+                1. In the seaborn version of the data, the predictor columns are calculated from the target rate (for example, speeding = total rate &times; share of speeding drivers), so part of the high R&sup2; comes from how the data was built. A next step would be to rebuild the model on the original percentages from FiveThirtyEight.<br>
+                2. Validate the model on a train/test split instead of measuring the score on the same data it was trained on.<br><br>
+                <strong>Conclusion:</strong><br>
+                This project covers the full basic workflow of a statistical analysis: data checks, visualization, feature selection, hypothesis testing, model building, and validation, along with presenting the results.<br>
+                </p>
+                <ul>
+                    <li><a href="Proj_final_Babitskii.ipynb" target="_blank">Project File (Jupyter Notebook)</a></li>
+                    <li><a href="Proj_final_Babitskii.pptx" target="_blank">Presentation</a></li>
+                </ul>
+            </div>
+        </div>
+    </body>
+</html>
